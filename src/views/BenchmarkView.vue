@@ -1,5 +1,5 @@
 <template>
-  <div class="benchmark-page">
+  <div :class="['benchmark-page', { 'text-links': textLinks }]">
     <div class="benchmark-header">
       <div class="logo-and-title">
         <router-link
@@ -51,9 +51,13 @@
               :is="sourceLink(block.source).is"
               v-if="block.source"
               v-bind="sourceLink(block.source).attrs"
-              class="source-icon title-source"
+              :class="[
+                'source-icon title-source',
+                { 'source-text': textLinks },
+              ]"
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
+              <template v-if="textLinks">link</template>
+              <svg v-else viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
                 />
@@ -142,9 +146,13 @@
                       :is="sourceLink(row.source).is"
                       v-if="row.source && !row.authors"
                       v-bind="sourceLink(row.source).attrs"
-                      class="source-icon title-source"
+                      :class="[
+                        'source-icon title-source',
+                        { 'source-text': textLinks },
+                      ]"
                     >
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <template v-if="textLinks">link</template>
+                      <svg v-else viewBox="0 0 24 24" aria-hidden="true">
                         <path
                           d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
                         />
@@ -163,9 +171,10 @@
                       :is="sourceLink(row.source).is"
                       v-if="row.source"
                       v-bind="sourceLink(row.source).attrs"
-                      class="source-icon"
+                      :class="['source-icon', { 'source-text': textLinks }]"
                     >
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <template v-if="textLinks">link</template>
+                      <svg v-else viewBox="0 0 24 24" aria-hidden="true">
                         <path
                           d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
                         />
@@ -275,9 +284,10 @@
                           :is="sourceLink(member.source).is"
                           v-if="member.source"
                           v-bind="sourceLink(member.source).attrs"
-                          class="source-icon"
+                          :class="['source-icon', { 'source-text': textLinks }]"
                         >
-                          <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <template v-if="textLinks">link</template>
+                          <svg v-else viewBox="0 0 24 24" aria-hidden="true">
                             <path
                               d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"
                             />
@@ -400,6 +410,8 @@ const preview = !!route.meta.preview;
 const { benchmark, columns, tableNotes, disclaimer } = preview
   ? testData
   : publicData;
+// On trial on the test page: the word "link" instead of the file icon.
+const textLinks = preview;
 const allTabs = [
   // Shown as "Research": companies can submit research algorithms too
   { key: "academic", label: "Research" },
@@ -1042,6 +1054,30 @@ onUnmounted(() => {
 
 .title-source svg {
   margin-left: 2px;
+}
+
+/* The word "link" instead of the icon. Inline and unspaced, so it stays on the
+   same line as the last word before it. */
+.source-icon.source-text {
+  display: inline;
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: inherit;
+  vertical-align: baseline;
+  color: #666;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.source-icon.source-text:hover {
+  color: #e02090;
+}
+
+/* …which needs no space kept free for the icon */
+.text-links .row-authors,
+.text-links .member-text {
+  padding-right: 0;
 }
 
 /* Full author list (and affiliation); first author + "et al." (and the
