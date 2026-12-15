@@ -304,6 +304,26 @@ export const benchmark = {
           reader: { auc: 0.8832, ci: [0.8471, 0.9157] },
         },
         {
+          // Name, authors and affiliation from its study protocol (revision 2,
+          // 17 Nov 2026), which the link opens. Scores as shared on 15 Dec 2026
+          // (1000 patients, 332 positive; 400 patients, 133 positive). The
+          // leaderboard's own CI, 0.8777–0.9183, rounds to the same.
+          name: "WS-csPCa",
+          marker: "*",
+          authors: "A. N. Balaraman, et al.",
+          institution: "Technical University of Munich",
+          city: "Munich",
+          country: "Germany",
+          logo: "/img/logos/technical-university-of-munich.svg",
+          source: {
+            href: "/docs/benchmark/ws-cspca.pdf",
+            label: "Study protocol (PDF)",
+          },
+          detail: "December 2026",
+          testing: { auc: 0.8985, ci: [0.8774, 0.9181] },
+          reader: { auc: 0.8977, ci: [0.8644, 0.9275] },
+        },
+        {
           name: "U-MambaMTL",
           marker: "*",
           authors: "M. S. Larsen, S. F. Abbas, et al.",
@@ -344,6 +364,28 @@ export const benchmark = {
           detail: "Eur Radiol · June 2026",
           testing: { auc: 0.888, ci: [0.866, 0.908] },
           reader: { auc: 0.8621, ci: [0.8205, 0.8995] },
+        },
+        // Submitted, scores still to come: replace `pending` with `testing` and
+        // `reader`, and move the row to its place by 1000-patient score.
+        {
+          // Name, authors and affiliation from its study protocol (version 4,
+          // 17 Nov 2026), which the link opens.
+          name: "R2BZ",
+          marker: "*",
+          authors: "C.-C. Lee, et al.",
+          institution: "Tungs' Taichung MetroHarbor Hospital",
+          city: "Taichung",
+          country: "Taiwan",
+          // Only the emblem of its logo, as the lettering is unreadable at this
+          // size, plus the hospital's abbreviation
+          logo: "/img/logos/tungs-taichung-emblem.png",
+          logoText: { text: "TTMHH", color: "#00793a" },
+          source: {
+            href: "/docs/benchmark/r2bz.pdf",
+            label: "Study protocol (PDF)",
+          },
+          detail: "December 2026",
+          pending: true,
         },
       ],
     },
