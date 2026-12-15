@@ -373,9 +373,10 @@ export const benchmark = {
           institution: "Tungs' Taichung MetroHarbor Hospital",
           city: "Taichung",
           country: "Taiwan",
-          logo: "/img/logos/tungs-taichung-metroharbor-hospital.png",
-          // Long, thin wordmark: uses the full logo space
-          logoWidth: 84,
+          // Only the emblem of its logo, as the lettering is unreadable at this
+          // size, plus the hospital's abbreviation
+          logo: "/img/logos/tungs-taichung-emblem.png",
+          logoText: { text: "TTMHH", color: "#00793a" },
           source: {
             href: "/docs/benchmark/r2bz.pdf",
             label: "Study protocol (PDF)",

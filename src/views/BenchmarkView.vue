@@ -110,12 +110,25 @@
               >
                 <!-- A research group's institution logo, in the same slot (and
                      with the same divider) as the ensembled algorithms' -->
-                <span v-if="row.logo && row.institution" class="member-logo">
+                <span
+                  v-if="row.logo && row.institution"
+                  :class="['member-logo', { 'has-text': row.logoText }]"
+                >
                   <img
                     :src="row.logo"
-                    :alt="row.institution"
+                    :alt="row.logoText ? '' : row.institution"
                     :style="logoStyle(row)"
                   />
+                  <span
+                    v-if="row.logoText"
+                    class="logo-text"
+                    :style="{
+                      color: row.logoText.color,
+                      fontFamily: row.logoText.font,
+                    }"
+                    :aria-label="row.institution"
+                    >{{ row.logoText.text }}</span
+                  >
                 </span>
                 <!-- A company's logo, left of the system's name -->
                 <img
