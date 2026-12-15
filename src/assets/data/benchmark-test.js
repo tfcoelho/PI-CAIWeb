@@ -236,20 +236,9 @@ export const benchmark = {
       // Medical Center (the PI-CAI coordinating centre) for PI-CAI-2A/2B; NTNU
       // per the NTNU documents' affiliations; the Netherlands Cancer Institute
       // per the Pooch paper (PubMed 41606246).
+      // Order: by the 1000-patient AUROC as shown (two decimals); when that
+      // ties, by the 400-patient one.
       rows: [
-        {
-          name: "PI-CAI-2A AI system",
-          marker: "*",
-          authors: "J. S. Bosma, L. Builtjes, et al.",
-          institution: "Radboud University Medical Center",
-          city: "Nijmegen",
-          country: "Netherlands",
-          logo: "/img/logos/radboudumc.png",
-          source: { paper: "bosma2025_scale" },
-          detail: "SCALE study, Comput Biol Med · December 2025",
-          testing: { auc: 0.924, ci: [0.906, 0.94] },
-          reader: { auc: 0.8928, ci: [0.8583, 0.9239] },
-        },
         {
           // Scores of pi-cai-2b_mednext-3xl-b2, shared on 25 Nov 2026: 1000
           // patients (332 positive) and the 400 reader-study patients (133
@@ -268,6 +257,19 @@ export const benchmark = {
           detail: "SCARLET-1 study, Radiology · October 2026",
           testing: { auc: 0.9189, ci: [0.9, 0.9359] },
           reader: { auc: 0.9, ci: [0.8662, 0.9299] },
+        },
+        {
+          name: "PI-CAI-2A AI system",
+          marker: "*",
+          authors: "J. S. Bosma, L. Builtjes, et al.",
+          institution: "Radboud University Medical Center",
+          city: "Nijmegen",
+          country: "Netherlands",
+          logo: "/img/logos/radboudumc.png",
+          source: { paper: "bosma2025_scale" },
+          detail: "SCALE study, Comput Biol Med · December 2025",
+          testing: { auc: 0.924, ci: [0.906, 0.94] },
+          reader: { auc: 0.8928, ci: [0.8583, 0.9239] },
         },
         {
           // Open Development Phase - Testing leaderboard, position 1 (NTNU,
