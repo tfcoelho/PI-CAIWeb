@@ -345,6 +345,44 @@ export const benchmark = {
           testing: { auc: 0.888, ci: [0.866, 0.908] },
           reader: { auc: 0.8621, ci: [0.8205, 0.8995] },
         },
+        // Submitted, scores still to come: replace `pending` with `testing` and
+        // `reader`, and move each row to its place by 1000-patient score.
+        {
+          // Name, authors and affiliation from its study protocol (revision 2,
+          // 17 Nov 2026), which the link opens.
+          name: "WS-csPCa",
+          marker: "*",
+          authors: "A. N. Balaraman, et al.",
+          institution: "Technical University of Munich",
+          city: "Munich",
+          country: "Germany",
+          logo: "/img/logos/technical-university-of-munich.svg",
+          source: {
+            href: "/docs/benchmark/ws-cspca.pdf",
+            label: "Study protocol (PDF)",
+          },
+          detail: "December 2026",
+          pending: true,
+        },
+        {
+          // Name, authors and affiliation from its study protocol (version 4,
+          // 17 Nov 2026), which the link opens.
+          name: "R2BZ",
+          marker: "*",
+          authors: "C.-C. Lee, et al.",
+          institution: "Tungs' Taichung MetroHarbor Hospital",
+          city: "Taichung",
+          country: "Taiwan",
+          logo: "/img/logos/tungs-taichung-metroharbor-hospital.png",
+          // Long, thin wordmark: uses the full logo space
+          logoWidth: 84,
+          source: {
+            href: "/docs/benchmark/r2bz.pdf",
+            label: "Study protocol (PDF)",
+          },
+          detail: "December 2026",
+          pending: true,
+        },
       ],
     },
   ],
