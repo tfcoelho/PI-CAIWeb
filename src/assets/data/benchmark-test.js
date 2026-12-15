@@ -276,7 +276,7 @@ export const benchmark = {
           // submitted 25 Nov 2026): "ProZone: UMamba-based SSL pretraining on
           // unlabeled St. Olav's/ NTNU data, fine-tuned on PI-CAI data".
           // Authors and PDF from its supporting document.
-          name: "ProZone",
+          name: "ProZone AI system",
           marker: "*",
           authors: "S. F. Abbas, M. S. Larsen, et al.",
           institution: "Norwegian University of Science and Technology",
@@ -291,7 +291,7 @@ export const benchmark = {
           reader: { auc: 0.8772, ci: [0.8392, 0.9112] },
         },
         {
-          name: "UMamba-ProSSL",
+          name: "UMamba-ProSSL AI system",
           marker: "*",
           authors: "S. F. Abbas, M. S. Larsen, et al.",
           institution: "Norwegian University of Science and Technology",
@@ -310,7 +310,7 @@ export const benchmark = {
           // 17 Nov 2026), which the link opens. Scores as shared on 15 Dec 2026
           // (1000 patients, 332 positive; 400 patients, 133 positive). The
           // leaderboard's own CI, 0.8777–0.9183, rounds to the same.
-          name: "WS-csPCa",
+          name: "WS-csPCa AI system",
           marker: "*",
           authors: "A. N. Balaraman, et al.",
           institution: "Technical University of Munich",
@@ -328,7 +328,7 @@ export const benchmark = {
           reader: { auc: 0.8977, ci: [0.8644, 0.9275] },
         },
         {
-          name: "U-MambaMTL",
+          name: "U-MambaMTL AI system",
           marker: "*",
           authors: "M. S. Larsen, S. F. Abbas, et al.",
           institution: "Norwegian University of Science and Technology",
@@ -351,7 +351,7 @@ export const benchmark = {
           // 2026;36(6):5011–5021, June 2026 issue (online January 2026;
           // PubMed 41606246). Dates shown are the journal issue's month, as on
           // the Research page (SCALE: December 2025; SCARLET-1: October 2026).
-          name: "Fully supervised nnU-Net trained with additional manual annotations",
+          name: "Fully supervised nnU-Net AI system trained with additional manual annotations",
           marker: "*",
           authors: "E. H. P. Pooch, et al.",
           institution: "The Netherlands Cancer Institute",
@@ -374,7 +374,7 @@ export const benchmark = {
         {
           // Name, authors and affiliation from its study protocol (version 4,
           // 17 Nov 2026), which the link opens.
-          name: "R2BZ",
+          name: "R2BZ AI system",
           marker: "*",
           authors: "C.-C. Lee, et al.",
           institution: "Tungs' Taichung MetroHarbor Hospital",
