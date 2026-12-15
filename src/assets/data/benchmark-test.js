@@ -317,6 +317,8 @@ export const benchmark = {
           city: "Munich",
           country: "Germany",
           logo: "/img/logos/technical-university-of-munich.svg",
+          // A solid, heavy mark: a bit smaller than the 30px slot
+          logoHeight: 24,
           source: {
             href: "/docs/benchmark/ws-cspca.pdf",
             label: "Study protocol (PDF)",
