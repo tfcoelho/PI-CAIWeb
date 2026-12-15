@@ -369,11 +369,11 @@ export const benchmark = {
           testing: { auc: 0.888, ci: [0.866, 0.908] },
           reader: { auc: 0.8621, ci: [0.8205, 0.8995] },
         },
-        // Submitted, scores still to come: replace `pending` with `testing` and
-        // `reader`, and move the row to its place by 1000-patient score.
         {
           // Name, authors and affiliation from its study protocol (version 4,
-          // 17 Nov 2026), which the link opens.
+          // 17 Nov 2026), which the link opens. Scores as shared on 15 Dec 2026
+          // (1000 patients, 332 positive; 400 patients, 133 positive). The
+          // leaderboard's own 1000-patient CI is 0.8650–0.9079.
           name: "R2BZ AI system",
           marker: "*",
           authors: "C.-C. Lee, et al.",
@@ -389,7 +389,8 @@ export const benchmark = {
             label: "Study protocol (PDF)",
           },
           detail: "December 2026",
-          pending: true,
+          testing: { auc: 0.887, ci: [0.8644, 0.9082] },
+          reader: { auc: 0.8627, ci: [0.8209, 0.9004] },
         },
       ],
     },
